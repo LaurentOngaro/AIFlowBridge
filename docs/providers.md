@@ -9,7 +9,7 @@
 | Provider         | Copilot Chat picker | Models                                                                                                                                                           | Vision                       | Tool Calling |
 | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------ |
 | DeepSeek         | Yes                 | V4.1 Flash (`deepseek-flash`), V4 Pro (`deepseek-v4-pro`)                                                                                                        | Proxied                      | Yes          |
-| MiniMax          | Yes                 | M3, M3.1 Flash                                                                                                                                                     | Proxied                      | Yes          |
+| MiniMax          | Yes                 | M3, M3.1 Flash                                                                                                                                                   | Proxied                      | Yes          |
 | Xiaomi           | Yes                 | MiMo V2.5 Pro                                                                                                                                                    | Proxied                      | Yes          |
 | Xiaomi           | Yes                 | MiMo V2.5, V2.6 Flash, V2.6 Pro, V2.6 Pro UltraSpeed                                                                                                             | Proxied (`mimo-v2.5` native) | Yes          |
 | Z.ai             | No (gateway-only)   | GLM 5.3, GLM 5.3 Flash, GLM 5.3 FlashX                                                                                                                           | upstream                     | Yes          |
@@ -52,7 +52,7 @@ No protocol adapter is required - it plugs into AIFlowBridge the same way DeepSe
    ```
 
    `aiflowbridge.providers.openrouter.apiKey` is **not** a declared setting: use one of the two options above.
-The VS Code extension accepts both. The registry does declare an OpenRouter secret slot, but no command writes it, which is why there is no `OpenRouter: Set API Key` command.
+   The VS Code extension accepts both. The registry does declare an OpenRouter secret slot, but no command writes it, which is why there is no `OpenRouter: Set API Key` command.
 
 3. **Restart the gateway** so the new vendor is picked up. The gateway advertises the 15 free-tier models below in `GET /v1/models`. The other 100+ models are reachable by name - set the model id in your OpenAI-compatible client (Kilo Code picker, Continue config, `curl -d '{"model": "..."}'`) and the gateway forwards the call verbatim.
 
@@ -242,7 +242,7 @@ The dashboard's **Est. cost** column always computes the same formula - `(prompt
 Two cases:
 
 - **Per-token billing** (default): DeepSeek / MiniMax / Xiaomi pay-as-you-go keys, OpenRouter keys, **Google AI Studio API-key (BYOK)** calls billed on the GCP project. The Est. cost is a **real charge estimate**: what the upstream will bill for those tokens.
-- **Plan-covered** (token plan or subscription): MiniMax token-plan keys (`tp-*`) and any other upstream you explicitly mark as plan-covered. The Est. cost is an **indicative equivalent**: what the same tokens *would* cost at the profile's pay-as-you-go rates. You pay $0 extra - the plan already covers it.
+- **Plan-covered** (token plan or subscription): MiniMax token-plan keys (`tp-*`) and any other upstream you explicitly mark as plan-covered. The Est. cost is an **indicative equivalent**: what the same tokens _would_ cost at the profile's pay-as-you-go rates. You pay $0 extra - the plan already covers it.
 - **None of the above confuses "AI Studio Pro" subscription with the BYOK API-key route.** AI Studio Pro is a Web product subscription and has nothing to do with the API-key counter on the user's GCP project. A user with AI Studio Pro (and zero card on their GCP project) still pays only what Gemini's free tier allows on the API-key route. A user without AI Studio Pro but with a card on the GCP project still pays per-token on the API-key route. See the [AI Studio via API key](#google-ai-studio-via-api-key-byok-pay-as-you-go) section for the full billing breakdown.
 
 How the dashboard distinguishes them:

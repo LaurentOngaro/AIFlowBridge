@@ -72,7 +72,7 @@ For a model that declares `reasoningEffortLevels` in the registry (MiniMax M3.1 
     "aiflowbridge": {
       "options": {
         "baseURL": "http://127.0.0.1:8787/v1",
-        "apiKey": "sk-aiflowbridge-local"
+        "apiKey": "sk-aiflowbridge-local",
       },
       "models": {
         "MiniMax-M3.1-Flash": {
@@ -83,16 +83,16 @@ For a model that declares `reasoningEffortLevels` in the registry (MiniMax M3.1 
             "medium": { "reasoningEffort": "medium" },
             "high": { "reasoningEffort": "high" },
             "xhigh": { "reasoningEffort": "xhigh" },
-            "max": { "reasoningEffort": "max" }
-          }
-        }
-      }
-    }
-  }
+            "max": { "reasoningEffort": "max" },
+          },
+        },
+      },
+    },
+  },
 }
 ```
 
-Do not use the dialog's `effort` field to work around the missing `max`: that field is the *output* effort, not the reasoning depth, and MiniMax's OpenAI-compatible API does not take it.
+Do not use the dialog's `effort` field to work around the missing `max`: that field is the _output_ effort, not the reasoning depth, and MiniMax's OpenAI-compatible API does not take it.
 
 The first row of the dropdown is Kilo's `Default`, which sends no `reasoning_effort` at all; the gateway then omits the field and the upstream applies its own default (`max` for MiniMax M3.1 Flash).
 

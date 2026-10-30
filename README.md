@@ -304,7 +304,7 @@ The catalogue as of 2.26.0:
 | OpenRouter       | 100+ ids verbatim; 15 free-tier ids bundled                                     | varies                   | varies                                   | $0 for the bundled free tier                                                       |
 | Google AI Studio | Gemini 3.8 / 3.7 / 3.6 Flash, `gemini-flash-latest`, `gemini-flash-lite-latest` | 1M                       | native                                   | 0.30 / 2.50                                                                        |
 | Z.ai             | GLM 5.3, GLM 5.3 Flash, GLM 5.3 FlashX                                          | 1M, 128K out             | GLM 5.3 text-only, Flash / FlashX native | 1.40 / 4.40, 0.15 / 0.50, 0.37 / 1.25                                              |
-| MoonshotAI       | Kimi K3, Kimi K2.7 Code, Kimi K2.7 Code Highspeed, Kimi K2.6                    | 1M (K3) and 256K, native | native (K3 reads image *and* video)      | 3.00 / 15.00 (K3), 0.95 / 4.00 (K2.7), 1.90 / 8.00 (Highspeed), 0.95 / 4.00 (K2.6) |
+| MoonshotAI       | Kimi K3, Kimi K2.7 Code, Kimi K2.7 Code Highspeed, Kimi K2.6                    | 1M (K3) and 256K, native | native (K3 reads image _and_ video)      | 3.00 / 15.00 (K3), 0.95 / 4.00 (K2.7), 1.90 / 8.00 (Highspeed), 0.95 / 4.00 (K2.6) |
 
 ```bash
 curl http://127.0.0.1:8787/v1/chat/completions \

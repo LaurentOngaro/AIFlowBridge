@@ -1,0 +1,17 @@
+{
+  "endOfLine": "lf",
+  "printWidth": 180,
+  "proseWrap": "preserve",
+  "tabWidth": 2,
+  "useTabs": false,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": "*.md",
+      "options": {
+        "singleQuote": false,
+        "proseWrap": "preserve"
+      }
+    }
+  ]
+}

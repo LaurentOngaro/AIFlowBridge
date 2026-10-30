@@ -11,6 +11,14 @@
 *.yaml          text eol=lf
 *.css           text eol=lf
 *.html          text eol=lf
+*.py            text eol=lf
+*.sh            text eol=lf
+
+# Scripts natifs Windows -> CRLF
+*.ps1           text eol=crlf
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.reg           text eol=crlf
 
 # VSIX est une archive zip, jamais à normaliser
 *.vsix          binary

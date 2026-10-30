@@ -25,11 +25,22 @@ The gateway also runs as a standalone Node.js CLI (`aiflowbridge-server`) withou
 ## Style rules (apply to every task)
 
 - **Chat interactions:** French (thinking, questions, answers).
-- **Code, comments, docs:** English only. Exception: documents stored under `_Private/` may be written in French (user decision, 2026-10-07), because that tree is local-only and never published.
-- **Markdown prose:** one paragraph = one physical line. No line break inside a sentence.
-- **No em-dash (U+2014) or en-dash (U+2013).** Use ASCII `-`.
-- **No smart quotes / ellipsis.** ASCII ' " .... French diacritics stay as-is in French prose (see style.md).
-- **French diacritics are NOT to be stripped.** é, è, ê, à, â, ç, ô, ù, û, ï, î, ë must be preserved as-is in any French text (chat, comments, docs, private notes). They are allowed by the style rule. Removing them is a bug.
+- **Code, comments, docs:** English only. Exception: documents stored under `_Private/` (and local agent rules under `.github/` or `.kilocode/`) may be written in French (user decision, 2026-10-07), because `_Private/` is local-only and never published.
+- **Line length limit (180 chars):** 180 characters maximum (`max_line_length = 180`, `printWidth: 180`) for all source code, scripts and configuration files (`.ts`, `.js`, `.py`, `.ps1`, `.sh`, `.json`, `.yaml`). Never artificially wrap code at 80, 100 or 120 characters.
+- **Markdown prose:** no line break inside a sentence (`MD013: false`, `proseWrap: preserve`), with a soft ceiling of 180 characters at safe sentence boundaries (`MAX=180` in `_helpers/scripts/formatMarkdownProse.py`).
+- **Uniform line endings (Linux / Windows / Git):** UTF-8 without BOM everywhere; `LF` (`\n`) mandatory on all code, config, shell scripts and Markdown (`* text=auto eol=lf`); `CRLF` (`\r\n`) strictly reserved for native Windows scripts (`*.bat`, `*.cmd`, `*.ps1`, `*.reg`). Keep `git config --local core.autocrlf false` and never create EOL-only commits.
+- **No em-dash (U+2014) or en-dash (U+2013).** Strictly forbidden in all prose, comments, headings, lists and code. Use ASCII `-` (`U+002D`) or `->`.
+- **No smart quotes / ellipsis.** ASCII `'` `"` `...`. French diacritics stay as-is in French prose (see `style.md`).
+- **French diacritics are NOT to be stripped.** `é`, `è`, `ê`, `ë`, `à`, `â`, `ç`, `ô`, `ù`, `û`, `ï`, `î`, `œ`, `æ` (and uppercase `É`, `È`, `À`, `Ç`...) must be preserved as-is in any French text (chat, comments, docs, private notes). Removing them or degrading French to plain ASCII is a bug.
+- **Automatic Markdown formatting & 0 `markdownlint` warning:** GFM tables must be aligned and surrounded by blank lines (`MD055`, `MD056`, `MD058`, `MD060`). After creating or editing any `.md` file, run:
+
+  ```bash
+  npx --yes prettier --prose-wrap preserve --end-of-line lf --write "<file.md>"
+  npx --yes markdownlint-cli2 --fix "<file.md>"
+  ```
+
+  and ensure `npx --yes markdownlint-cli2` reports `0 error(s)` (see [`.agents/skills/markdown-style/SKILL.md`](.agents/skills/markdown-style/SKILL.md)).
+
 - **No Chinese localization files** (`package.nls.zh-cn.json`, `README.zh-cn.md`, ...).
 - **TypeScript:** strict, ES modules, async/await, `const` over `let`, `interface` for object shapes.
 

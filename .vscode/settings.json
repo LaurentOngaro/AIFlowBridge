@@ -1,7 +1,22 @@
 {
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "editor.rulers": [180],
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit"
+  },
+  "[powershell]": {
+    "files.eol": "\r\n"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    }
   },
   "cSpell.words": [
     "aiflowbridge"

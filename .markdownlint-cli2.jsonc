@@ -1,0 +1,11 @@
+{
+  "config": { "extends": ".markdownlint.json" },
+  "globs": ["**/*.md"],
+  "ignores": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/out/**",
+    "**/dist/**",
+    "**/_Private/archives/**"
+  ]
+}
